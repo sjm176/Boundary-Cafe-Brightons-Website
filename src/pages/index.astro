@@ -1,17 +1,274 @@
 ---
-
+// src/pages/index.astro
+// This is the Frontmatter area. We define our data here.
+const cafeName = "Boundary Cafe";
+const location = "Brightons";
 ---
 
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{cafeName} | {location} - Family & Dog Friendly Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <span class="logo">BOUNDARY <span>CAFE</span></span>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
+                <a href="https://www.google.com/maps" target="_blank" class="cta-small">Find Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">Open Daily in {location}</div>
+                <h1>A warm welcome for the <span class="accent-text">whole family.</span></h1>
+                <p>Famous for our fluffy pancakes, fresh coffee, and a friendly atmosphere. Child-friendly, dog-friendly, and locally loved.</p>
+                <div class="hero-btns">
+                    <a href="#reviews" class="btn-primary">See What People Say</a>
+                    <a href="https://www.facebook.com" class="btn-secondary">Check Today's Specials</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="features-grid container">
+            <div class="feature-card">
+                <div class="icon">🥞</div>
+                <h3>Famous Pancakes</h3>
+                <p>"Best ever, so light and fluffy." Siobhan D. couldn't get enough, and neither will you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🧸</div>
+                <h3>Family Centered</h3>
+                <p>A dedicated toy area makes us the perfect spot for new mums, toddlers, and grandparents.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🐾</div>
+                <h3>Dog Friendly</h3>
+                <p>Located right by the cricket pitch—the perfect stop-off point for you and your dog after a walk.</p>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2>Loved by the Community</h2>
+                <div class="testimonial-wall">
+                    <div class="testimonial">
+                        <p>"What a find! The staff were so nice and chatty. My grandson loved playing with the toys."</p>
+                        <span class="author">★ ★ ★ ★ ★ — Local Grandmother</span>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Fantastic place. Clean and polite. Support for my daughter's allergies was amazing."</p>
+                        <span class="author">★ ★ ★ ★ ★ — Forbes Watson</span>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Excellent coffee, homemade cakes. Recommended for anyone in Brightons or Polmont."</p>
+                        <span class="author">★ ★ ★ ★ ★ — Graham Thomson</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 {cafeName} {location}. Built with precision by Simon Morley.</p>
+        </div>
+    </footer>
+
+    <style>
+        :root {
+            --coffee-dark: #3c2f2f;
+            --cream: #fdfaf5;
+            --accent: #d4a373;
+            --text-main: #2b2d42;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Nav Styles */
+        .navbar {
+            padding: 1.5rem 0;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--coffee-dark);
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .cta-small {
+            background: var(--coffee-dark);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        /* Hero Styles */
+        .hero {
+            padding: 8rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(253, 250, 245, 0.9), rgba(253, 250, 245, 0.9)), url('https://images.unsplash.com/photo-1501339817302-cd446888362d?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #e9edc9;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--coffee-dark);
+        }
+        .accent-text { color: var(--accent); }
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.2rem;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn-secondary {
+            border: 2px solid var(--coffee-dark);
+            color: var(--coffee-dark);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 6rem 1.5rem;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .reviews-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; margin-bottom: 3rem; }
+        .testimonial-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .author {
+            display: block;
+            margin-top: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        footer { padding: 4rem 0; text-align: center; font-size: 0.9rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Mobile simplicity */
+        }
+    </style>
+
+    <script>
+        // Smooth fade-in effect for the cards when scrolling
+        const cards = document.querySelectorAll('.feature-card, .testimonial');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    (entry.target as HTMLElement).style.opacity = "1";
+                    (entry.target as HTMLElement).style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            (card as HTMLElement).style.opacity = "0";
+            (card as HTMLElement).style.transform = "translateY(30px)";
+            (card as HTMLElement).style.transition = "all 0.8s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
 </html>
