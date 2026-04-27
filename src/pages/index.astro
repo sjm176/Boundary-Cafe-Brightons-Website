@@ -1,274 +1,805 @@
 ---
 // src/pages/index.astro
-// This is the Frontmatter area. We define our data here.
 const cafeName = "Boundary Cafe";
 const location = "Brightons";
+
+const features = [
+  {
+    icon: "🥞",
+    title: "Famous Pancakes",
+    desc: '"Best ever, so light and fluffy." Our pancakes are the stuff of legend — come taste for yourself.',
+  },
+  {
+    icon: "🧸",
+    title: "Family Centred",
+    desc: "A dedicated toy play area makes us the perfect spot for new mums, toddlers, and grandparents alike.",
+  },
+  {
+    icon: "🐾",
+    title: "Dog Friendly",
+    desc: "Right by the cricket pitch — the perfect stop after a walk. Four-legged friends always welcome.",
+  },
+  {
+    icon: "🧁",
+    title: "Homemade Cakes",
+    desc: "Baked in-house daily, alongside locally sourced ice cream. There is always something sweet waiting.",
+  },
+  {
+    icon: "☕",
+    title: "Great Coffee",
+    desc: "Expertly brewed espresso drinks — flat whites, lattes, and more. Your daily ritual, perfected.",
+  },
+  {
+    icon: "🌿",
+    title: "Allergy Aware",
+    desc: "Our attentive staff are trained to help you navigate the menu safely. Just ask — we will take care of you.",
+  },
+];
+
+const reviews = [
+  {
+    initials: "MM",
+    name: "Megan MacDonald",
+    meta: "Local Guide · 39 reviews",
+    date: "3 days ago",
+    rating: 5,
+    tag: "Dine in · Brunch · £10–20",
+    text: "Great place, as a new mum it's great to find somewhere so accessible for babies & toddlers. My son is a bit too small for the toy area but the atmosphere it creates meant we felt right at home from the moment we walked in.",
+    isNew: true,
+  },
+  {
+    initials: "MG",
+    name: "M G",
+    meta: "13 reviews",
+    date: "1 month ago",
+    rating: 5,
+    tag: null,
+    text: "What a find! Myself, my daughter and my 13 month old grandson came here in the morning. The place is just lovely. The staff were so nice and chatty and the food was excellent. My grandson loved playing with the toys.",
+    isNew: false,
+  },
+  {
+    initials: "SP",
+    name: "Stephen Peebles",
+    meta: "Local Guide · 242 reviews",
+    date: "4 months ago",
+    rating: 5,
+    tag: "£1–10",
+    text: "As a regular visitor to The Boundary Cafe, I can't praise it high enough. My wife and I take our 2 year old granddaughter, she loves to play with the toys. The food and drinks are fantastic and the staff so welcoming.",
+    isNew: false,
+  },
+  {
+    initials: "SD",
+    name: "Siobhan Davidson",
+    meta: "3 reviews",
+    date: "10 months ago",
+    rating: 5,
+    tag: "Lunch · £10–20",
+    text: "First visit yesterday but won't be my last after having such amazing Pancakes. I have tried a lot of Pancakes over the years but these are the best ever — so light and fluffy.",
+    isNew: false,
+  },
+  {
+    initials: "FW",
+    name: "Forbes Watson",
+    meta: "Local Guide · 25 reviews",
+    date: "7 months ago",
+    rating: 5,
+    tag: null,
+    text: "Fantastic place. Clean, polite, friendly, helpful staff. The food is lovely — really fresh and good quality. My daughter has allergies and the staff were very supportive in helping us pick the right food.",
+    isNew: false,
+  },
+  {
+    initials: "AD",
+    name: "Andi D",
+    meta: "6 reviews",
+    date: "6 months ago",
+    rating: 5,
+    tag: "£20–30",
+    text: "Lovely cafe with great coffee and excellent service. Child and dog friendly too. Good menu, selection of homemade cakes and locally produced ice cream. A welcome addition to the area.",
+    isNew: false,
+  },
+  {
+    initials: "AR",
+    name: "Alan Reed",
+    meta: "Local Guide · 25 reviews",
+    date: "3 months ago",
+    rating: 5,
+    tag: "Breakfast · £1–10",
+    text: "Great little venue, great for kids and dogs. Toys and a little play area for kids and a massive cricket pitch and walks for dogs. The soup is amazing.",
+    isNew: false,
+  },
+  {
+    initials: "GT",
+    name: "Graham Thomson",
+    meta: "2 reviews",
+    date: "6 months ago",
+    rating: 5,
+    tag: null,
+    text: "Excellent coffee, cakes and other food. Friendly and welcoming staff too. Recommend to anyone looking for a place to try in the Brightons/Polmont area.",
+    isNew: false,
+  },
+  {
+    initials: "JH",
+    name: "Julie Hayward",
+    meta: "3 reviews",
+    date: "6 months ago",
+    rating: 5,
+    tag: "Brunch · £10–20",
+    text: "Lovely menu, great staff, amazing cakes. A brilliant addition to the local area.",
+    isNew: false,
+  },
+  {
+    initials: "KT",
+    name: "Katie Thomson",
+    meta: "4 reviews",
+    date: "6 months ago",
+    rating: 5,
+    tag: null,
+    text: "Coffee was lovely and Katherine was so kind and helpful. Will definitely be back — exactly what the local community needed.",
+    isNew: false,
+  },
+  {
+    initials: "ER",
+    name: "E R",
+    meta: "Local Guide · 93 reviews",
+    date: "6 months ago",
+    rating: 3,
+    tag: "Dine in · £1–10",
+    text: "Nice wee cafe with good coffee though could do with something to dampen the acoustics — feels a little echoey. Food and drink are solid though, worth a visit.",
+    isNew: false,
+  },
+  {
+    initials: "FR",
+    name: "Freddie Reece",
+    meta: "2 reviews",
+    date: "6 months ago",
+    rating: 5,
+    tag: "Brunch · £10–20",
+    text: "Lovely atmosphere, great food and service. Really impressed on our first visit and will definitely be back.",
+    isNew: false,
+  },
+];
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{cafeName} | {location} - Family & Dog Friendly Cafe</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{cafeName} | {location} — Family & Dog Friendly Cafe in Falkirk</title>
+  <meta name="description" content="The Boundary Cafe in Brightons, Falkirk. Famous for pancakes, homemade cakes, great coffee. Child-friendly with a play area, dog-friendly, allergy aware." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="container">
-            <span class="logo">BOUNDARY <span>CAFE</span></span>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#reviews">Reviews</a>
-                <a href="https://www.google.com/maps" target="_blank" class="cta-small">Find Us</a>
-            </div>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">BOUNDARY <span>CAFE</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#find-us" class="nav-cta">Find Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner container">
+      <p class="eyebrow">Open Daily · {location}, Falkirk</p>
+      <h1>A warm welcome<br/>for the <em>whole family.</em></h1>
+      <p class="hero-sub">Famous for our fluffy pancakes, fresh coffee, and a community spirit that keeps people coming back. Child-friendly. Dog-friendly. Locally loved.</p>
+      <div class="hero-rating">
+        <div class="stars">★★★★★</div>
+        <strong>4.8</strong>
+        <span>· 17 Google Reviews</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#reviews" class="btn-primary">Read Reviews</a>
+        <a href="#find-us" class="btn-outline">Find Us</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true"><span>↓</span></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {["Great Coffee", "Homemade Cakes", "Fluffy Pancakes", "Kids Play Area", "Dog Friendly", "Allergy Aware", "Local Ice Cream", "Welcoming Staff", "Great Coffee", "Homemade Cakes", "Fluffy Pancakes", "Kids Play Area", "Dog Friendly", "Allergy Aware", "Local Ice Cream", "Welcoming Staff"].map(item => (
+        <span class="ticker-item">{item} <span class="ticker-dot">·</span></span>
+      ))}
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="about" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">What We Offer</p>
+        <h2>Everything you need,<br/><em>nothing you don't.</em></h2>
+      </div>
+      <div class="features-grid">
+        {features.map(f => (
+          <div class="feature-card">
+            <div class="feature-icon">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="pull-quote-section">
+    <div class="container">
+      <blockquote class="pull-quote">
+        <p>"The best pancakes I have ever tried — so light and fluffy. First visit yesterday but it won't be my last."</p>
+        <cite>— Siobhan Davidson, Google Review</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Guest Reviews</p>
+        <h2>Loved by the<br/><em>community.</em></h2>
+        <div class="overall-score">
+          <span class="score-number">4.8</span>
+          <div>
+            <div class="stars score-stars">★★★★★</div>
+            <p>17 verified Google reviews</p>
+          </div>
         </div>
-    </nav>
+      </div>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="badge">Open Daily in {location}</div>
-                <h1>A warm welcome for the <span class="accent-text">whole family.</span></h1>
-                <p>Famous for our fluffy pancakes, fresh coffee, and a friendly atmosphere. Child-friendly, dog-friendly, and locally loved.</p>
-                <div class="hero-btns">
-                    <a href="#reviews" class="btn-primary">See What People Say</a>
-                    <a href="https://www.facebook.com" class="btn-secondary">Check Today's Specials</a>
-                </div>
+      <div class="reviews-grid">
+        {reviews.map((r) => (
+          <article class={`review-card${r.isNew ? " review-card--featured" : ""}`}>
+            {r.isNew && <div class="new-pill">New</div>}
+            <div class="review-header">
+              <div class="avatar">{r.initials}</div>
+              <div class="reviewer-meta">
+                <p class="reviewer-name">{r.name}</p>
+                <p class="reviewer-info">{r.meta}</p>
+                <p class="reviewer-date">{r.date}</p>
+              </div>
+              <div class="review-stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span class={i < r.rating ? "star on" : "star off"}>★</span>
+                ))}
+              </div>
             </div>
-        </section>
+            {r.tag && <p class="review-tag">{r.tag}</p>}
+            <p class="review-text">{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <section id="about" class="features-grid container">
-            <div class="feature-card">
-                <div class="icon">🥞</div>
-                <h3>Famous Pancakes</h3>
-                <p>"Best ever, so light and fluffy." Siobhan D. couldn't get enough, and neither will you.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon">🧸</div>
-                <h3>Family Centered</h3>
-                <p>A dedicated toy area makes us the perfect spot for new mums, toddlers, and grandparents.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon">🐾</div>
-                <h3>Dog Friendly</h3>
-                <p>Located right by the cricket pitch—the perfect stop-off point for you and your dog after a walk.</p>
-            </div>
-        </section>
-
-        <section id="reviews" class="reviews-section">
-            <div class="container">
-                <h2>Loved by the Community</h2>
-                <div class="testimonial-wall">
-                    <div class="testimonial">
-                        <p>"What a find! The staff were so nice and chatty. My grandson loved playing with the toys."</p>
-                        <span class="author">★ ★ ★ ★ ★ — Local Grandmother</span>
-                    </div>
-                    <div class="testimonial">
-                        <p>"Fantastic place. Clean and polite. Support for my daughter's allergies was amazing."</p>
-                        <span class="author">★ ★ ★ ★ ★ — Forbes Watson</span>
-                    </div>
-                    <div class="testimonial">
-                        <p>"Excellent coffee, homemade cakes. Recommended for anyone in Brightons or Polmont."</p>
-                        <span class="author">★ ★ ★ ★ ★ — Graham Thomson</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 {cafeName} {location}. Built with precision by Simon Morley.</p>
+  <!-- FIND US -->
+  <section id="find-us" class="find-us-section">
+    <div class="container find-us-inner">
+      <div class="find-us-text">
+        <p class="section-label">Visit Us</p>
+        <h2>Come find<br/><em>your boundary.</em></h2>
+        <div class="address-block">
+          <p class="address-line">📍 Sunnyside Rd, Brightons</p>
+          <p class="address-line">Falkirk FK2 0RN</p>
+          <p class="address-line">United Kingdom</p>
         </div>
-    </footer>
+        <div class="find-us-tags">
+          <span>☕ Dine In</span>
+          <span>🥡 Takeaway</span>
+          <span>🧸 Kids Area</span>
+          <span>🐾 Dogs Welcome</span>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/The+Boundary+Cafe+Sunnyside+Rd+Brightons+Falkirk"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary"
+        >
+          Open in Google Maps →
+        </a>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          title="The Boundary Cafe map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2225!2d-3.73!3d56.004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4887c0012b948f71%3A0x16d03de6b2ccac2!2sThe%20Boundary%20Cafe!5e0!3m2!1sen!2suk!4v1"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
 
-    <style>
-        :root {
-            --coffee-dark: #3c2f2f;
-            --cream: #fdfaf5;
-            --accent: #d4a373;
-            --text-main: #2b2d42;
-            --white: #ffffff;
-        }
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-logo">BOUNDARY <span>CAFE</span></p>
+      <p class="footer-addr">Sunnyside Rd, Brightons, Falkirk FK2 0RN</p>
+      <p class="footer-copy">&copy; 2026 {cafeName}, {location}.</p>
+    </div>
+  </footer>
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--cream);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        /* Nav Styles */
-        .navbar {
-            padding: 1.5rem 0;
-            background: var(--white);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .navbar .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-family: 'DM Serif Display', serif;
-            font-size: 1.5rem;
-            color: var(--coffee-dark);
-            letter-spacing: 1px;
-        }
-        .logo span { color: var(--accent); }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            margin-left: 2rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        .cta-small {
-            background: var(--coffee-dark);
-            color: white !important;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-        }
-
-        /* Hero Styles */
-        .hero {
-            padding: 8rem 0;
-            text-align: center;
-            background: linear-gradient(rgba(253, 250, 245, 0.9), rgba(253, 250, 245, 0.9)), url('https://images.unsplash.com/photo-1501339817302-cd446888362d?q=80&w=1000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-        }
-        .badge {
-            display: inline-block;
-            background: #e9edc9;
-            padding: 0.3rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-        h1 {
-            font-family: 'DM Serif Display', serif;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: var(--coffee-dark);
-        }
-        .accent-text { color: var(--accent); }
-        .hero p {
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            font-size: 1.2rem;
-        }
-        .hero-btns {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn-primary {
-            background: var(--coffee-dark);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .btn-secondary {
-            border: 2px solid var(--coffee-dark);
-            color: var(--coffee-dark);
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        /* Features Section */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            padding: 6rem 1.5rem;
-        }
-        .feature-card {
-            background: var(--white);
-            padding: 3rem 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.05);
-        }
-        .icon { font-size: 2.5rem; margin-bottom: 1rem; }
-        .feature-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
-
-        /* Reviews Section */
-        .reviews-section {
-            background: var(--coffee-dark);
-            color: white;
-            padding: 6rem 0;
-            text-align: center;
-        }
-        .reviews-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; margin-bottom: 3rem; }
-        .testimonial-wall {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        .testimonial {
-            background: rgba(255,255,255,0.05);
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: left;
-        }
-        .author {
-            display: block;
-            margin-top: 1rem;
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        footer { padding: 4rem 0; text-align: center; font-size: 0.9rem; opacity: 0.6; }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; } /* Mobile simplicity */
-        }
-    </style>
-
-    <script>
-        // Smooth fade-in effect for the cards when scrolling
-        const cards = document.querySelectorAll('.feature-card, .testimonial');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    (entry.target as HTMLElement).style.opacity = "1";
-                    (entry.target as HTMLElement).style.transform = "translateY(0)";
-                }
-            });
-        }, { threshold: 0.1 });
-
-        cards.forEach(card => {
-            (card as HTMLElement).style.opacity = "0";
-            (card as HTMLElement).style.transform = "translateY(30px)";
-            (card as HTMLElement).style.transition = "all 0.8s ease-out";
-            observer.observe(card);
-        });
-    </script>
 </body>
 </html>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coffee:     #2c1f16;
+    --espresso:   #1a110a;
+    --latte:      #8b6347;
+    --caramel:    #c8843f;
+    --caramel-lt: #e5a96a;
+    --cream:      #fdfaf5;
+    --off-white:  #fffef9;
+    --sage:       #6b7c5e;
+    --blush:      #e8c4b0;
+    --border:     rgba(44, 31, 22, 0.1);
+    --text:       #2c1f16;
+    --muted:      #7a6355;
+    --radius:     16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(253, 250, 245, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--coffee);
+    text-decoration: none;
+  }
+  .logo span { color: var(--caramel); }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-cta {
+    background: var(--coffee) !important;
+    color: var(--cream) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.85rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--latte) !important; color: var(--cream) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--coffee);
+    padding: 9rem 0 7rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 90%, rgba(200,132,63,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 90% 10%, rgba(107,124,94,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: 'B';
+    position: absolute;
+    right: -0.05em;
+    top: -0.15em;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16rem, 30vw, 30rem);
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--caramel-lt);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--caramel-lt); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(253,250,245,0.6);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+  }
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.9rem;
+    color: rgba(253,250,245,0.5);
+  }
+  .hero-rating .stars { color: var(--caramel-lt); letter-spacing: 2px; font-size: 1rem; }
+  .hero-rating strong { color: var(--cream); font-size: 1.1rem; font-family: 'Cormorant Garamond', serif; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--caramel);
+    color: white;
+    text-decoration: none;
+    padding: 0.875rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--caramel-lt); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    border: 1.5px solid rgba(253,250,245,0.25);
+    color: rgba(253,250,245,0.8);
+    text-decoration: none;
+    padding: 0.875rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--caramel-lt); color: var(--caramel-lt); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(253,250,245,0.2);
+    font-size: 1.2rem;
+    animation: bounce 2.2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(7px); }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--caramel);
+    overflow: hidden;
+    padding: 0.8rem 0;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0 1.25rem;
+  }
+  .ticker-dot { opacity: 0.45; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION SHARED */
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.73rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--coffee);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-header h2 em { font-style: italic; color: var(--caramel); }
+
+  /* FEATURES */
+  .features-section { padding: 6rem 0; background: var(--off-white); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .feature-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.25rem 1.75rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .feature-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 48px rgba(44,31,22,0.08);
+  }
+  .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--coffee);
+    margin-bottom: 0.6rem;
+  }
+  .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* PULL QUOTE */
+  .pull-quote-section { background: var(--coffee); padding: 5rem 0; }
+  .pull-quote { max-width: 780px; margin: 0 auto; text-align: center; }
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+  }
+  .pull-quote cite {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--caramel-lt);
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+
+  /* REVIEWS */
+  .reviews-section { padding: 6rem 0; background: var(--cream); }
+  .overall-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+  }
+  .score-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--coffee);
+    line-height: 1;
+  }
+  .score-stars { color: var(--caramel); letter-spacing: 3px; font-size: 1.1rem; margin-bottom: 0.2rem; }
+  .overall-score > div > p { font-size: 0.8rem; color: var(--muted); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .review-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .review-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s;
+  }
+  .review-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 36px rgba(44,31,22,0.07);
+  }
+  .review-card--featured { border-color: var(--caramel); }
+  .new-pill {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--caramel);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+  }
+  .review-header { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.875rem; }
+  .avatar {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--blush);
+    color: var(--latte);
+    font-size: 0.68rem;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .reviewer-meta { flex: 1; min-width: 0; }
+  .reviewer-name { font-size: 0.875rem; font-weight: 600; color: var(--coffee); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reviewer-info { font-size: 0.75rem; color: var(--sage); margin-top: 0.1rem; }
+  .reviewer-date { font-size: 0.73rem; color: var(--muted); margin-top: 0.05rem; }
+  .review-stars { display: flex; gap: 1px; flex-shrink: 0; }
+  .star { font-size: 0.8rem; }
+  .star.on { color: var(--caramel); }
+  .star.off { color: #ddd; }
+  .review-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: var(--sage);
+    background: rgba(107,124,94,0.1);
+    padding: 0.18rem 0.65rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .review-text { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* FIND US */
+  .find-us-section { background: var(--off-white); padding: 6rem 0; }
+  .find-us-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .find-us-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--coffee);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+    margin-top: 0.5rem;
+  }
+  .find-us-text h2 em { font-style: italic; color: var(--caramel); }
+  .address-block { margin-bottom: 1.5rem; }
+  .address-line { font-size: 0.92rem; color: var(--muted); line-height: 1.85; }
+  .find-us-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .find-us-tags span {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--latte);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .map-wrap {
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(44,31,22,0.08);
+  }
+
+  /* FOOTER */
+  .footer { background: var(--espresso); padding: 3rem 0; }
+  .footer-inner { text-align: center; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .footer-logo span { color: var(--caramel); }
+  .footer-addr { font-size: 0.82rem; color: rgba(253,250,245,0.4); margin-bottom: 0.4rem; }
+  .footer-copy { font-size: 0.78rem; color: rgba(253,250,245,0.25); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .find-us-inner { grid-template-columns: 1fr; }
+    .map-wrap { height: 280px; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.6rem; }
+  }
+</style>
+
+<script>
+  // Scroll-triggered fade-in for cards
+  const cards = document.querySelectorAll<HTMLElement>('.review-card, .feature-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target as HTMLElement;
+        const siblings = Array.from(el.parentElement?.children ?? []);
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = `${idx * 55}ms`;
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
